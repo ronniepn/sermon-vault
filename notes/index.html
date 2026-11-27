@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Sermon Vault · Notes</title>
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vault Notes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  Afrocentric luxury meets contemporary Memphis: a gallery entrance, a theological library inside
+   IDEA   The Sermon Vault: an art-gallery cover opening onto an ivory reading room
+   PICTURE African geometric artwork on onyx (weave, split sun, green ridge, stripes) beside the title
+   COLOUR Onyx #171612, African Gold #E5B34D, Terracotta #A8462E, Heritage Green #285B50, Ivory #F4EFE4
+   TYPE   Playfair Display + DM Sans
+   LAYOUT black brand bar, onyx hero, gold stats band, ivory body with tiles; fixed bottom nav on every width */
+:root{color-scheme:light;--onyx:#171612;--gold:#e5b34d;--rust:#a8462e;--green:#285b50;--ivory:#f4efe4;--card:#fdf9f1;--line:#ddd2bd;--mut:#6f675a;--ink:#171612}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;margin:0;line-height:1.06;letter-spacing:-.01em}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(5vw,18px)}
+.brand{background:#000;color:var(--ivory)}
+.brand .wrap{display:flex;align-items:center;gap:14px;padding-block:12px}
+.brand img{width:44px;height:65px;object-fit:contain}
+.brand b{display:block;font-size:14px;letter-spacing:.18em}
+.brand small{display:block;font-size:12px;letter-spacing:.2em;color:var(--gold)}
+.hero{background:var(--onyx);color:var(--ivory);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:20px;padding-block:clamp(34px,6vw,70px)}
+.eye{font-size:13px;font-weight:700;letter-spacing:.16em;color:var(--gold)}
+.hero h1{font-size:clamp(52px,7.4vw,88px);white-space:nowrap;line-height:.95;margin:14px 0 18px;color:var(--ivory)}
+.hero h1 i{color:var(--gold);font-style:italic;font-weight:600}
+.hero p{font-size:clamp(19px,2.2vw,24px);margin:0 0 22px;color:#e9e1cf;max-width:26ch}
+.ed{font-size:12px;letter-spacing:.18em;color:var(--gold)}
+.art{width:100%;height:auto;max-height:420px}
+.artw{position:relative}
+.art .sun,.art .dial,.art .intro,.art .intro2{transform-origin:290px 160px;transform-box:view-box}
+.art .sun{animation:turn 40s linear infinite}
+.art .dial{animation:turn 90s linear infinite reverse}
+.art .intro{animation:unlock 2.2s cubic-bezier(.2,.8,.2,1) both}
+.art .intro2{animation:unlock2 2.2s cubic-bezier(.2,.8,.2,1) both}
+.art .hit{cursor:pointer;outline:none}
+.art.spin .intro{animation:spinA 1.4s cubic-bezier(.3,.1,.2,1)}
+.art.spin .intro2{animation:spinB 1.4s cubic-bezier(.3,.1,.2,1)}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes unlock{0%{transform:rotate(-300deg);opacity:0}60%{transform:rotate(18deg);opacity:1}78%{transform:rotate(-8deg)}100%{transform:rotate(0)}}
+@keyframes unlock2{0%{transform:rotate(240deg) scale(.85);opacity:0}60%{transform:rotate(-14deg) scale(1)}100%{transform:rotate(0)}}
+@keyframes spinA{0%{transform:rotate(0)}70%{transform:rotate(-420deg)}85%{transform:rotate(-345deg)}100%{transform:rotate(-360deg)}}
+@keyframes spinB{0%{transform:rotate(0)}70%{transform:rotate(400deg)}100%{transform:rotate(360deg)}}
+.hero .cap{text-align:center;color:#cfc6b4;font-size:14px;max-width:none;margin:4px 0 0;letter-spacing:.04em}
+.hyears{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin-top:14px;max-width:520px}
+.hy{background:rgba(229,179,77,.06);border:1px solid rgba(229,179,77,.45);color:var(--ivory);border-radius:8px;padding:8px 6px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.hy b{font:700 19px/1 "Playfair Display",Georgia,serif;color:var(--gold)}
+.hy span{font-size:12px;color:#cfc6b4;margin-top:3px}.hy i{font-style:normal}
+.hy:hover,.hy:focus-visible{background:var(--gold);border-color:var(--gold)}.hy:hover b,.hy:focus-visible b,.hy:hover span,.hy:focus-visible span{color:var(--onyx)}
+.hy.wide{grid-column:span 2}
+.hy{animation:rise .5s ease both}
+.stats{background:var(--gold);color:var(--onyx)}
+.stats .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;padding-block:20px}
+.stats div+div{border-left:1px solid rgba(23,22,18,.25)}
+.stats b{display:block;font:700 clamp(38px,6vw,58px)/1 "Playfair Display",Georgia,serif;font-variant-numeric:lining-nums}
+.stats span{font-size:12px;letter-spacing:.16em;font-weight:700}
+.kente{height:10px;background:repeating-linear-gradient(115deg,var(--rust) 0 22px,var(--gold) 22px 44px,var(--green) 44px 66px,var(--onyx) 66px 88px)}
+.today{margin:30px auto 0;max-width:1040px;padding-inline:max(5vw,18px)}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:10px 10px 0 #d6cab2}
+.tcard .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"t q" "b q";column-gap:36px;row-gap:6px;padding:clamp(22px,4vw,40px)}.tcard .tl{grid-area:t}.tcard .tq{grid-area:q}.tcard .btns{grid-area:b;align-self:end}
+.tcard .eye{color:var(--rust)}
+.tcard h2{font-size:clamp(34px,5vw,52px);margin:12px 0 10px}
+.tdate{color:var(--mut);font-size:14px;margin-top:4px}
+.ref{font-size:14px;font-weight:700;letter-spacing:.06em;color:var(--rust);text-transform:uppercase}
+.tq sup,.pass sup{font-family:"DM Sans",sans-serif;font-size:.6em;color:var(--rust);font-weight:700;margin-right:3px;vertical-align:super}
+.tq{font:400 clamp(19px,2.2vw,23px)/1.55 "Playfair Display",Georgia,serif;margin:0;align-self:center;border-left:3px solid var(--gold);padding-left:20px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.b1{background:var(--onyx);color:var(--ivory);border:0;border-radius:6px;padding:14px 22px;min-height:50px;font-weight:700}
+.b1:hover{background:#000}
+.b2{background:none;border:1px solid var(--line);border-radius:6px;padding:14px 20px;min-height:50px;font-weight:500}
+.b2:hover{border-color:var(--onyx)}
+#explore{padding-top:44px}
+.xh{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.xh h2{font-size:clamp(36px,5vw,52px)}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 14px}
+.seg button{min-height:58px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:18px;font-weight:500}
+.seg button.on{background:var(--green);border-color:var(--green);color:#fff}
+#q{width:100%;min-height:54px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:16px}
+#q:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.lab{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--rust);margin:26px 0 12px}
+.ytiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.yt{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px 18px;min-height:104px}
+.yt b{display:block;font:700 34px/1 "Playfair Display",Georgia,serif}
+.yt span{display:block;color:var(--mut);margin-top:6px;font-size:15px}.yt i{font-style:normal}
+.yt:hover{border-color:var(--onyx)}
+.yt.on{background:var(--onyx);border-color:var(--onyx);color:var(--ivory)}
+.yt.on b{color:var(--gold)}.yt.on span{color:#d9d1c0}
+.yt.on::after{content:"";position:absolute;left:16px;right:16px;bottom:9px;height:4px;background:linear-gradient(90deg,var(--rust) 0 33%,var(--gold) 33% 66%,var(--green) 66%)}
+.yt.wide{grid-column:span 2}
+.coll{border-top:1px solid var(--line);margin-top:28px;padding-top:26px}
+.coll h2{font-size:clamp(34px,5vw,46px)}
+.coll .sub{color:var(--mut);margin:6px 0 16px;font-size:17px}
+.flt{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;max-width:460px}
+.flt label{color:var(--mut);font-weight:500}
+.flt select{min-height:52px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:0 18px;font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:12px}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;min-height:96px}
+.sc:hover{border-color:var(--onyx);box-shadow:4px 4px 0 #d6cab2}
+.sc .r{font-weight:700;color:var(--rust);font-size:15px}
+.sc h3{font-family:"DM Sans",system-ui,sans-serif;font-size:21px;font-weight:700;margin:4px 0;line-height:1.25}
+.sc .d{color:var(--mut);font-size:15px}
+.sc .chev{color:var(--rust);font-size:24px}
+.grp{font-family:"Playfair Display",Georgia,serif;font-size:22px;margin:22px 0 10px;color:var(--green)}
+.tst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.tst button{min-height:52px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:17px}
+.tst button.on{background:var(--onyx);color:var(--gold);border-color:var(--onyx)}
+.btiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 10px;min-height:118px}
+.bt svg{width:26px;height:26px;color:var(--rust)}
+.bt b{font-weight:500;font-size:18px;line-height:1.2;overflow-wrap:anywhere}
+.bt i{font-style:normal;font-size:13px;color:var(--mut)}
+.bt:hover{border-color:var(--onyx)}
+.bt[disabled]{opacity:.38;cursor:default}
+.top8{background:var(--onyx);color:var(--ivory);border-radius:8px;padding:20px 22px;margin-bottom:18px}
+.top8 h3{font-size:24px;color:var(--gold);margin-bottom:10px}
+.tb{display:grid;grid-template-columns:120px minmax(0,1fr) 40px;gap:12px;align-items:center;width:100%;background:none;border:0;color:inherit;padding:6px 0;min-height:38px;text-align:left}
+.tb .tr{height:10px;background:rgba(255,255,255,.12);border-radius:5px;overflow:hidden}.tb .tr i{display:block;height:100%;background:linear-gradient(90deg,var(--rust),var(--gold))}
+.tb .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.back{background:none;border:1px solid var(--line);border-radius:999px;padding:10px 18px;min-height:44px;margin-bottom:14px}
+.chj{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.chj button{min-width:42px;height:42px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:700}
+.chj button:hover{background:var(--onyx);color:var(--gold)}
+.empty{color:var(--mut);font-style:italic;padding:24px 0}
+.more{display:block;margin:16px auto 0}
+.foot{background:var(--onyx);color:var(--ivory);margin-top:40px}.foot .wrap{display:flex;gap:18px;align-items:center;padding-block:28px}.foot img{width:54px;height:80px;object-fit:contain;flex:none}.foot b{letter-spacing:.18em;font-size:14px;color:var(--gold)}.foot p{margin:4px 0 8px;font:600 italic 20px/1.3 "Playfair Display",Georgia,serif}.foot small{display:block;color:#b9b1a2;font-size:13px;line-height:1.5}
+.resume{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;background:var(--green);color:#fff;border:0;border-radius:8px;padding:12px 18px;margin-bottom:14px;min-height:60px}.resume .rl{grid-column:1/-1;font-size:12px;letter-spacing:.14em;font-weight:700;color:var(--gold);text-transform:uppercase}.resume .rt2{font:700 19px/1.25 "Playfair Display",Georgia,serif}.resume .rr{font-size:14px;align-self:center;white-space:nowrap;color:#e6dcc6}
+.rpos{font-size:13px;color:#cfc6b4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.upnext{margin-top:34px}.upnext button{margin-top:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;width:100%;text-align:left;background:var(--onyx);color:var(--ivory);border:0;border-radius:8px;padding:18px 20px;min-height:76px}.upnext b{font:700 22px/1.2 "Playfair Display",Georgia,serif;color:var(--gold)}.upnext span{grid-column:1;color:#cfc6b4;font-size:14px}.upnext i{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-size:26px;color:var(--gold)}.upnext .eye{color:var(--green)}
+.rel{margin-top:28px}.rel .cards{margin-top:10px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#111;border-top:3px solid var(--gold);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:6px}
+.nav button{flex:1;max-width:150px;background:none;border:0;color:#b9b1a2;border-radius:10px;padding:8px 4px;min-height:58px;font-size:13px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:3px}
+.nav svg{width:22px;height:22px}
+.nav button.on{background:var(--green);color:var(--gold)}
+#rd{position:fixed;inset:0;z-index:30;background:var(--ivory);overflow-y:auto;display:none;-webkit-overflow-scrolling:touch}
+#rd.on{display:block}
+.rbar{position:sticky;top:0;z-index:2;background:#000;color:var(--ivory);display:flex;align-items:center;gap:6px;padding:8px max(3vw,10px);padding-top:calc(8px + env(safe-area-inset-top))}
+.rbar img{width:26px;height:38px;object-fit:contain;margin-right:4px}
+.rbar button{background:rgba(255,255,255,.1);border:0;color:var(--ivory);border-radius:8px;min-height:44px;min-width:44px;padding:0 12px;font-weight:500}
+.rbar button[disabled]{opacity:.35}
+.rbar .sp{flex:1}
+.prog{position:sticky;top:calc(60px + env(safe-area-inset-top));z-index:2;height:4px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rust),var(--gold),var(--green))}
+.rb{max-width:760px;margin:0 auto;padding:30px max(5vw,18px) 120px}
+.rb h1{font-size:clamp(38px,6.5vw,60px);margin:12px 0 10px;text-wrap:balance}
+.rm{color:var(--mut);margin:0 0 18px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.acts button{min-height:46px;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-weight:500}
+.acts .sv{background:var(--gold);border-color:var(--gold);font-weight:700}
+.acts .sv.on{background:var(--onyx);color:var(--gold);border-color:var(--onyx)}
+.pass{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:6px;padding:14px 18px;margin:0 0 10px}
+.pass b{display:block;color:var(--rust);font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+.pass p{margin:6px 0 0;font:400 18px/1.6 "Playfair Display",Georgia,serif}
+.pass button{background:none;border:0;padding:0;margin-top:8px;color:var(--green);font-weight:700;font-size:14px}
+.rt{color:var(--mut);font-size:14px;margin:18px 0 0}
+.txt{font:400 var(--fs,19px)/1.8 "Source Serif 4",Georgia,serif;color:#2a2620;margin-top:18px;max-width:66ch}
+.txt p{margin:0 0 1.05em}
+.txt p.lead{font-size:1.12em;line-height:1.7;color:var(--ink)}
+.txt>p.dc::first-letter{font:700 3.3em/.82 "Playfair Display",Georgia,serif;float:left;margin:.08em .12em 0 0;color:var(--rust)}
+.txt .sh{font:700 1.45em/1.2 "Playfair Display",Georgia,serif;color:var(--onyx);margin:2em 0 .7em;text-wrap:balance}
+.txt .sh .kb{display:block;width:64px;height:5px;margin-bottom:14px;background:linear-gradient(90deg,var(--rust) 0 33%,var(--gold) 33% 66%,var(--green) 66%)}
+.txt .secmark{font:700 13px/1 "DM Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--rust);margin:0 0 10px}
+.txt .subj{font:600 italic 1.55em/1.25 "Playfair Display",Georgia,serif;color:var(--onyx);background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:6px;padding:16px 20px;margin:4px 0 1.4em}
+.txt .procl{font:600 italic 1.3em/1.4 "Playfair Display",Georgia,serif;color:var(--green);border-left:3px solid var(--gold);padding:2px 0 2px 16px;margin:1.1em 0}
+.txt .pq{margin:1.3em 0;padding:18px 22px;background:var(--onyx);color:var(--ivory);border-radius:8px;font:italic 1.08em/1.6 "Source Serif 4",Georgia,serif;position:relative}
+.txt .pq::before{content:"“";position:absolute;top:-14px;left:14px;font:700 64px/1 "Playfair Display",Georgia,serif;color:var(--gold)}
+.txt q{quotes:none;font-style:italic;color:#4a3f33}
+.txt .sref{font-family:"DM Sans",sans-serif;font-weight:700;font-size:.86em;color:var(--rust);background:#f3e4d8;border-radius:4px;padding:1px 6px;white-space:nowrap}
+.txt .cl{font-family:"DM Sans",sans-serif;font-weight:700;color:var(--onyx);letter-spacing:.01em}
+.txt .lab2{display:inline-block;font:700 11px/1 "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--green);border-radius:4px;padding:5px 8px;margin-right:10px;vertical-align:.18em}
+.txt ul.bl{list-style:none;padding:0;margin:.4em 0 1.2em}
+.txt ul.bl li{position:relative;padding-left:26px;margin:0 0 .7em}
+.txt ul.bl li::before{content:"";position:absolute;left:4px;top:.62em;width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
+.desk{margin-top:34px;background:var(--onyx);color:var(--ivory);border-radius:8px;padding:20px}
+.desk h3{color:var(--gold);font-size:24px}
+.desk p{color:#cfc6b4;font-size:14px;margin:6px 0 10px}
+.desk textarea{width:100%;min-height:130px;border-radius:6px;border:1px solid #4a4436;background:#211f19;color:var(--ivory);padding:12px;font-size:16px;line-height:1.5}
+.desk small{display:block;color:var(--gold);margin-top:6px;min-height:1.2em}
+.note{font-size:14px;color:var(--mut);border-top:1px solid var(--line);margin-top:30px;padding-top:12px}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--onyx);color:var(--gold);padding:10px 18px;border-radius:999px;font-weight:700;z-index:40;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+.sc,.yt,.bt{animation:rise .4s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.artw{order:-1}.art{max-height:200px;margin:-14px 0 -8px}.tcard .in{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "q" "b";row-gap:16px}.tcard .btns{flex-wrap:nowrap}.tcard .b1{flex:1;white-space:nowrap}.tcard .b2 .tx{display:none}.tcard .b2{min-width:54px;font-size:20px;padding:0 16px}.tq{border-left:0;padding-left:0}}
+@media(max-width:600px){.yt i{display:none}.foot .wrap{align-items:flex-start}.hyears{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.hy{min-height:46px;padding:6px 2px}.hy b{font-size:16px}.hy span{font-size:12px}.hy i{display:none}.ytiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.yt{padding:10px 8px 16px;min-height:88px}.yt b{font-size:22px}.yt span{font-size:13px}.yt.on::after{left:8px;right:8px}.btiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.bt{min-height:100px;padding:12px 6px}.bt b{font-size:15px}.sc h3{font-size:19px}.tb{grid-template-columns:92px minmax(0,1fr) 34px}.rbar .lbl{display:none}.stats span{font-size:11px;letter-spacing:.1em}}
+@media(prefers-reduced-motion:reduce){.art .intro,.art .intro2,.art .dial,.hy,.art .sun,.sc,.yt,.bt{animation:none}}
+
+.backpill{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:calc(92px + env(safe-area-inset-bottom));z-index:16;background:var(--onyx);color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:10px 18px;min-height:46px;font-weight:700;box-shadow:0 8px 20px -8px rgba(0,0,0,.5);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s;max-width:70vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.backpill.on{opacity:1;transform:none;pointer-events:auto}
+.ddbar{display:flex;justify-content:flex-end;margin:4px 0 8px}
+.ddall{background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:42px;font-weight:500;color:var(--mut)}
+.ddh{color:var(--mut);font-size:14px;margin:18px 2px 8px}
+details.dd{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 10px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+details.dd[open]{border-color:var(--onyx);box-shadow:5px 5px 0 #d6cab2}
+details.dd>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 18px;min-height:60px}
+details.dd>summary::-webkit-details-marker{display:none}
+details.dd>summary:hover{background:#f8f2e6}
+details.dd>summary:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+details.dd[open]>summary{background:var(--onyx);color:var(--ivory)}
+.ddl{font:700 21px/1.2 "Playfair Display",Georgia,serif}
+details.dd[open] .ddl{color:var(--gold)}
+.ddn{font-size:13px;font-weight:700;background:var(--rust);color:#fff;border-radius:999px;padding:2px 10px;min-width:30px;text-align:center}
+.ddc{margin-left:auto;flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);position:relative;transition:transform .3s}
+.ddc::before{content:"";position:absolute;left:50%;top:44%;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translate(-50%,-50%) rotate(45deg)}
+details.dd[open] .ddc{transform:rotate(180deg);border-color:var(--gold);color:var(--gold)}
+.ddb{padding:14px}
+details.dd::details-content{block-size:0;overflow:hidden;transition:block-size .35s ease,content-visibility .35s allow-discrete}
+details.dd[open]::details-content{block-size:auto}
+:root{interpolate-size:allow-keywords}
+@media(max-width:600px){.ddb{padding:10px}.ddl{font-size:19px}.backpill{bottom:calc(88px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){details.dd::details-content,.ddc,.backpill{transition:none}}
+</style>
+</head>
+<body>
+<div class="brand"><div class="wrap"><img src="assets/jhb-crown.png" alt="JHB crown"><div><b>JAMAL H. BRYANT</b><small>THE SERMON VAULT · STUDY ARCHIVE</small></div></div></div>
+<section class="hero" id="home"><div class="wrap">
+  <div>
+    <div class="eye">FAITH. CULTURE. LEGACY.</div>
+    <h1>The Sermon<br><i>Vault.</i></h1>
+    <p>The Word. The voice. The legacy.</p>
+    <div class="ed">FROM HIS SERMON NOTES · 2005–2013</div>
+    <div class="hyears" id="hyears" aria-label="Years in the vault"></div>
+  </div>
+  <div class="artw"><svg class="art" viewBox="0 0 410 350">
+    <defs>
+      <pattern id="weave" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 13L13 0 26 13 13 26Z M6.5 13L13 6.5 19.5 13 13 19.5Z" fill="none" stroke="#e5b34d" stroke-width="1.3"/></pattern>
+      <pattern id="stripes" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V10" stroke="#171612" stroke-width="3.5"/></pattern>
+      <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.8" fill="#f4efe4"/></pattern>
+      <clipPath id="sunc"><circle cx="290" cy="160" r="84"/></clipPath>
+    </defs>
+    <rect x="210" y="0" width="170" height="170" fill="url(#weave)" opacity=".6"/>
+    <path d="M236 214H380V340H112Z" fill="#285b50"/>
+    <path d="M222 274H380V340H222Z" fill="url(#stripes)"/>
+    <g class="vault" id="vault">
+      <g class="intro"><g class="dial" id="dialticks"></g></g>
+      <g class="intro2"><g class="sun"><circle cx="290" cy="160" r="84" fill="#a8462e"/><path d="M290 76a84 84 0 0 1 0 168Z" fill="#e5b34d"/><g clip-path="url(#sunc)"><rect x="206" y="210" width="168" height="40" fill="url(#dots)" opacity=".35"/></g><circle cx="290" cy="160" r="20" fill="#171612"/><circle cx="290" cy="160" r="12" fill="none" stroke="#e5b34d" stroke-width="3"/><path d="M290 140v-14M290 194v-14M270 160h-14M324 160h-14" stroke="#171612" stroke-width="5" stroke-linecap="round"/></g></g>
+      <path d="M282 44l8 12 8-12Z" fill="#f4efe4"/>
+      <circle cx="290" cy="160" r="112" fill="transparent" class="hit" role="button" tabindex="0" aria-label="Spin the vault dial to unlock a sermon"/>
+    </g>
+    <path d="M250 24l18 18 18-18 18 18 18-18 18 18" fill="none" stroke="#f4efe4" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M14 300h96m-96 12h66m-66 12h36" stroke="#e5b34d" stroke-width="3.5" stroke-linecap="round"/>
+    <g fill="#f4efe4"><circle cx="190" cy="226" r="3.5"/><circle cx="190" cy="240" r="3.5"/><circle cx="190" cy="254" r="3.5"/></g>
+    <path d="M150 90a30 30 0 1 0 0.1 0" fill="none" stroke="#a8462e" stroke-width="6" opacity=".9"/>
+    <rect x="120" y="150" width="34" height="34" fill="#e5b34d" transform="rotate(45 137 167)"/>
+  </svg><p class="cap">Tap the dial to unlock a sermon</p></div>
+</div></section>
+<div class="stats"><div class="wrap" id="stats"></div></div>
+<div class="today"><div id="resume"></div><div class="tcard"><div class="kente"></div><div class="in" id="today"></div></div></div>
+<main class="wrap" id="explore">
+  <div class="xh"><h2>Explore the Vault.</h2></div>
+  <div class="seg"><button type="button" id="t-year" data-go="year">By Year</button><button type="button" id="t-bible" data-go="bible">By Bible Book</button></div>
+  <input id="q" type="search" placeholder="Search a title, a word or a verse (e.g. John 3)…" autocomplete="off" aria-label="Search the sermons">
+  <div id="main"></div>
+</main>
+<footer class="foot"><div class="kente"></div><div class="wrap"><img src="assets/jhb-crown.png" alt=""><div><b>THE SERMON VAULT</b><p>The Word. The voice. The legacy.</p><small>Every sermon is filed by the year it was preached and the scriptures it preaches from. Scripture text is the King James Version. Compiled by Rev. Ronnie Paul Nsubuga.</small></div></div></footer>
+<nav class="nav" aria-label="Main">
+  <button type="button" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+  <button type="button" data-nav="year"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Archive</button>
+  <button type="button" data-nav="bible"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg>Scripture</button>
+  <button type="button" data-nav="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Saved</button>
+</nav>
+<div id="rd" role="dialog" aria-modal="true" aria-label="Sermon">
+  <div class="rbar"><img src="assets/jhb-crown.png" alt=""><button type="button" id="r-x">‹ <span class="lbl">Back</span></button><span class="sp"></span><span class="rpos" id="rpos"></span><span class="sp"></span><button type="button" id="r-p" aria-label="Previous sermon">‹ <span class="lbl">Prev</span></button><button type="button" id="r-n" aria-label="Next sermon"><span class="lbl">Next</span> ›</button></div>
+  <div class="prog"><i id="prog"></i></div>
+  <div class="rb" id="rbody"></div>
+</div>
+<button type="button" class="backpill" id="backbtn" aria-label="Go back">‹ Back to <span>Home</span></button>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const CANON=["Genesis","Exodus","Leviticus","Numbers","Deuteronomy","Joshua","Judges","Ruth","1 Samuel","2 Samuel","1 Kings","2 Kings","1 Chronicles","2 Chronicles","Ezra","Nehemiah","Esther","Job","Psalms","Proverbs","Ecclesiastes","Song of Solomon","Isaiah","Jeremiah","Lamentations","Ezekiel","Daniel","Hosea","Joel","Amos","Obadiah","Jonah","Micah","Nahum","Habakkuk","Zephaniah","Haggai","Zechariah","Malachi","Matthew","Mark","Luke","John","Acts","Romans","1 Corinthians","2 Corinthians","Galatians","Ephesians","Philippians","Colossians","1 Thessalonians","2 Thessalonians","1 Timothy","2 Timothy","Titus","Philemon","Hebrews","James","1 Peter","2 Peter","1 John","2 John","3 John","Jude","Revelation"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const fmtD=d=>{if(!d)return "";const p=d.split("-");return p.length===3?`${MON[+p[1]-1]} ${+p[2]}, ${p[0]}`:p.length===2?`${MON[+p[1]-1]} ${p[0]}`:p[0];};
+const UND="x";
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+let S=[],BYID={},TXT={},curList=[],CURY=null,TEST=0,BKF="",deep=false,openId=null,backHash="";
+let SAVED=store.get("jbv-saved",[]),NOTES=store.get("jbv-notes",{});
+const yKey=s=>s.y?String(s.y):UND;
+const yOrd=k=>k===UND?2023.5:+k;
+const dateLab=s=>fmtD(s.d)||(s.y?(s.src==="yt"?String(s.y):`${s.y} · date not recorded`):"2018–2023 · date not recorded");
+const bookIco=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg>`;
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1800);}
+function load(){return fetch("data/sermons.json").then(r=>r.json()).then(d=>{S=d;S.forEach((s,i)=>{BYID[s.id]=s;s.i=i;});
+  S.sort((a,b)=>(a.y||2023.5)-(b.y||2023.5)||String(a.d||"9").localeCompare(String(b.d||"9"))||a.i-b.i);});}
+function bookCounts(){const c={};S.forEach(s=>new Set(s.refs.map(r=>r.b)).forEach(b=>c[b]=(c[b]||0)+1));return c;}
+function drawVault(){let t="";for(let i=0;i<72;i++){const a=i*5*Math.PI/180,l=i%6?7:15,r1=106-l,r2=106;t+=`<line x1="${(290+Math.sin(a)*r1).toFixed(1)}" y1="${(160-Math.cos(a)*r1).toFixed(1)}" x2="${(290+Math.sin(a)*r2).toFixed(1)}" y2="${(160-Math.cos(a)*r2).toFixed(1)}" stroke="#e5b34d" stroke-width="${i%6?1.4:2.6}" opacity="${i%6?.6:1}"/>`;}
+  $("dialticks").innerHTML=`<circle cx="290" cy="160" r="108" fill="none" stroke="#e5b34d" stroke-width="1.5" opacity=".7"/><circle cx="290" cy="160" r="90" fill="none" stroke="#e5b34d" stroke-width="1" opacity=".35"/>`+t;
+  const art=document.querySelector(".art"),hit=document.querySelector(".art .hit");let busy=false;
+  const spin=()=>{if(busy||!S.length)return;busy=true;art.classList.remove("spin");void art.getBoundingClientRect();art.classList.add("spin");const s=S[Math.floor(Math.random()*S.length)];
+    setTimeout(()=>{art.classList.remove("spin");busy=false;openSermon(s.id);toast("Unlocked from the vault");},matchMedia("(prefers-reduced-motion: reduce)").matches?50:1300);};
+  hit.addEventListener("click",spin);hit.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();spin();}});}
+function heroYears(){const m={};S.forEach(s=>{m[yKey(s)]=(m[yKey(s)]||0)+1;});const ks=Object.keys(m).sort((a,b)=>yOrd(a)-yOrd(b));
+  $("hyears").innerHTML=ks.map((k,i)=>`<button class="hy${k===UND?" wide":""}" type="button" data-y="${k}" style="animation-delay:${.6+i*.05}s"><b>${k===UND?"Undated":k}</b><span>${m[k]}<i> sermons</i></span></button>`).join("");}
+function drawStats(){const nb=new Set(S.flatMap(s=>s.refs.map(r=>r.b))).size,np=new Set(S.flatMap(s=>s.refs.map(r=>r.r))).size;
+  $("stats").innerHTML=[[S.length,"SERMONS"],[nb,"BIBLE BOOKS"],[np,"PASSAGES"]].map(([n,l])=>`<div><b data-n="${n}">${n}</b><span>${l}</span></div>`).join("");
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll("#stats b").forEach(b=>{const n=+b.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1300);b.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);});}
+let FI=null;
+function today(shift){const pool=S.filter(s=>s.refs.length&&s.refs[0].k);if(!pool.length)return;if(FI===null)FI=Math.floor(Date.now()/864e5)%pool.length;FI=(FI+(shift||0)+pool.length)%pool.length;const s=pool[FI],r=s.refs[0];
+  const k=r.k.replace(/^\d+\s/,"").replace(/\s\d+\s/g," ");
+  $("today").innerHTML=`<div class="tl"><div class="eye">✦&nbsp;&nbsp;${shift?"FROM THE VAULT":"TODAY'S WORD"}</div><h2>${esc(s.ti)}</h2><div class="ref">${esc(r.r)} · KJV</div><div class="tdate">Preached ${esc(dateLab(s)).replace(" · date not recorded"," (date not recorded)")}</div></div><p class="tq">“${esc(k.length>300?k.slice(0,300).replace(/\s\S*$/,"")+"…":k)}”</p><div class="btns"><button class="b1" type="button" data-s="${esc(s.id)}">Read the sermon&nbsp;&nbsp;→</button><button class="b2" type="button" id="another" aria-label="Show another sermon">↻<span class="tx"> Another</span></button></div>`;
+  $("another").onclick=()=>today(1);}
+const dd=(label,n,body,open,id)=>`<details class="dd"${open?" open":""}${id?` id="${id}"`:""}><summary><span class="ddl">${label}</span><span class="ddn">${n}</span><span class="ddc" aria-hidden="true"></span></summary><div class="ddb">${body}</div></details>`;
+const ddBar=()=>`<div class="ddbar"><button type="button" class="ddall" data-all="1">Open all</button></div>`;
+const vnum=t=>esc(t).replace(/(^|\s)(\d{1,3})\s/g,(m,a,n)=>`${a}<sup>${n}</sup>`);
+function resume(){const id=store.get("jbv-last",null),s=id&&BYID[id];$("resume").innerHTML=s?`<button class="resume" type="button" data-s="${esc(s.id)}"><span class="rl">Pick up where you left off</span><span class="rt2">${esc(s.ti)}</span><span class="rr">${esc((s.refs[0]||{}).r||"")} ›</span></button>`:"";}
+function card(s,ref){const r=ref||s.refs[0]||{};return `<button class="sc" type="button" data-s="${esc(s.id)}"><span><span class="r">${esc(r.r||"")}</span><h3>${esc(s.ti)}</h3><span class="d">${esc(dateLab(s))}${SAVED.includes(s.id)?" · ♥ Saved":""}</span></span><span class="chev" aria-hidden="true">›</span></button>`;}
+function setSeg(v){$("t-year").classList.toggle("on",v==="year"||v==="home");$("t-bible").classList.toggle("on",v==="bible");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.nav===v));}
+function renderYear(y){setSeg("year");const m={};S.forEach(s=>{(m[yKey(s)]=m[yKey(s)]||[]).push(s);});const ks=Object.keys(m).sort((a,b)=>yOrd(a)-yOrd(b));
+  if(y&&m[y]){if(y!==CURY)BKF="";CURY=y;}if(!CURY||!m[CURY])CURY=ks[0];
+  const all=m[CURY];const books=[...new Set(all.flatMap(s=>s.refs.map(r=>r.b)))].sort((a,b)=>CANON.indexOf(a)-CANON.indexOf(b));if(BKF&&!books.includes(BKF))BKF="";
+  const L=BKF?all.filter(s=>s.refs.some(r=>r.b===BKF)):all;curList=L;
+  let list;
+  if(BKF)list=`<div class="cards">${L.map(s=>card(s,s.refs.find(r=>r.b===BKF))).join("")}</div>`;
+  else{const dated=L.filter(s=>s.d&&s.d.length>=7),und=L.filter(s=>!(s.d&&s.d.length>=7));const mo={};dated.forEach(s=>{const k=s.d.slice(0,7);(mo[k]=mo[k]||[]).push(s);});
+    const mks=Object.keys(mo).sort();
+    list=mks.map((k,i)=>dd(`${MON[+k.slice(5,7)-1]} ${k.slice(0,4)}`,mo[k].length,`<div class="cards">${mo[k].map(s=>card(s)).join("")}</div>`,i===0)).join("");
+    if(und.length){const bk={};und.forEach(s=>{const b=(s.refs[0]||{}).b||"Other";(bk[b]=bk[b]||[]).push(s);});
+      list+=(mks.length?`<p class="ddh">Date not recorded · by Bible book</p>`:`<p class="ddh">His notes for this year aren't dated · arranged by Bible book</p>`)+Object.keys(bk).sort((a,b)=>CANON.indexOf(a)-CANON.indexOf(b)).map((b,i)=>dd(esc(b),bk[b].length,`<div class="cards">${bk[b].map(s=>card(s)).join("")}</div>`,!mks.length&&i===0)).join("");}
+    list=ddBar()+list;}
+  $("main").innerHTML=`<div class="lab">THE LEGACY COLLECTION</div><div class="ytiles" role="tablist" aria-label="Years">${ks.map(k=>`<button class="yt${k===CURY?" on":""}${k===UND?" wide":""}" type="button" role="tab" aria-selected="${k===CURY}" data-y="${k}"><b>${k===UND?"Undated":k}</b><span>${m[k].length}<i> sermons</i></span></button>`).join("")}</div>
+  <div class="coll"><h2>${CURY===UND?"Undated Collection":esc(CURY)+" Collection"}</h2><p class="sub">${all.length} archived sermons${CURY===UND?" · YouTube, 2018–2023":all.every(s=>s.src==="yt")?" · from YouTube":" · from his sermon notes"}</p>
+  <div class="flt"><label for="bkf">Filter this year by Bible book</label><select id="bkf"><option value="">All Bible books</option>${books.map(b=>`<option value="${esc(b)}"${b===BKF?" selected":""}>${esc(b)} (${all.filter(s=>s.refs.some(r=>r.b===b)).length})</option>`).join("")}</select></div>
+  ${list||`<p class="empty">No sermons here.</p>`}</div>`;
+  $("bkf").onchange=e=>{BKF=e.target.value;renderYear(CURY);};}
+function top8(){const c=bookCounts();const t=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,8),mx=t[0][1];
+  return `<div class="top8"><h3>Most preached books</h3>${t.map(([b,n])=>`<button class="tb" type="button" data-b="${slug(b)}"><span>${esc(b)}</span><span class="tr"><i style="width:${n/mx*100}%"></i></span><span class="v">${n}</span></button>`).join("")}</div>`;}
+function renderBible(){setSeg("bible");const c=bookCounts();const bks=TEST?CANON.slice(39):CANON.slice(0,39);
+  $("main").innerHTML=`<div class="lab">THE SCRIPTURE INDEX</div>${top8()}<div class="tst"><button type="button" class="${TEST?"":"on"}" data-test="0">Old Testament</button><button type="button" class="${TEST?"on":""}" data-test="1">New Testament</button></div>
+  <div class="btiles">${bks.map(b=>`<button class="bt" type="button" data-b="${slug(b)}"${c[b]?"":" disabled"}>${bookIco}<b>${esc(b)}</b><i>${c[b]?c[b]+" sermon"+(c[b]>1?"s":""):"—"}</i></button>`).join("")}</div>`;}
+function renderBook(sl){setSeg("bible");const bk=CANON.find(b=>slug(b)===sl);if(!bk){renderBible();return;}TEST=CANON.indexOf(bk)>=39?1:0;
+  const ch={};S.forEach(s=>{const seen=new Set();s.refs.filter(r=>r.b===bk).forEach(r=>{const k=r.c+":"+(r.v||0);if(seen.has(k))return;seen.add(k);(ch[r.c]=ch[r.c]||[]).push([s,r]);});});
+  const ks=Object.keys(ch).map(Number).sort((a,b)=>a-b);ks.forEach(k=>ch[k].sort((x,y)=>(x[1].v||0)-(y[1].v||0)));curList=[...new Set(ks.flatMap(k=>ch[k].map(x=>x[0])))];
+  $("main").innerHTML=`<div class="lab">THE SCRIPTURE INDEX</div><button class="back" type="button" data-go="bible">‹ All ${TEST?"New":"Old"} Testament books</button>
+  <div class="coll" style="border:0;margin:0;padding:0"><h2>${esc(bk)}</h2><p class="sub">${curList.length} sermon${curList.length===1?"":"s"} across ${ks.length} chapter${ks.length===1?"":"s"}</p>
+  <div class="chj">${ks.map(k=>`<button type="button" data-ch="${k}">${k}</button>`).join("")}</div>
+  ${ddBar()}${ks.map((k,i)=>dd(`Chapter ${k}`,ch[k].length,`<div class="cards">${ch[k].map(([s,r])=>card(s,r)).join("")}</div>`,i===0,"c-"+k)).join("")}</div>`;}
+function renderSaved(){setSeg("saved");const L=SAVED.map(id=>BYID[id]).filter(Boolean);curList=L;const noted=Object.keys(NOTES).filter(id=>NOTES[id]&&BYID[id]&&!SAVED.includes(id)).map(id=>BYID[id]);
+  $("main").innerHTML=`<div class="lab">MY SERMON VAULT</div><div class="coll" style="border:0;margin:0;padding:0"><h2>Saved sermons</h2><p class="sub">${L.length?L.length+" saved on this device":"Tap ♡ Save on any sermon to keep it here."}</p>${L.length?dd("Saved sermons",L.length,`<div class="cards">${L.map(s=>card(s)).join("")}</div>`,true):""}
+  ${noted.length?dd("With study notes",noted.length,`<div class="cards">${noted.map(s=>card(s)).join("")}</div>`,!L.length):""}</div>`;}
+function parseRef(q){const m=q.match(/^\s*((?:[123]\s?)?[a-z][a-z ]*?)\s*(\d+)?(?::(\d+))?\s*$/i);if(!m)return null;const nm=m[1].trim().toLowerCase().replace(/^(\d)\s?/,"$1 ");const bk=CANON.find(b=>b.toLowerCase()===nm||b.toLowerCase()===nm+"s"||(nm.length>=3&&b.toLowerCase().startsWith(nm)));return bk?{bk,c:m[2]?+m[2]:null,v:m[3]?+m[3]:null}:null;}
+function renderSearch(q){const t=q.trim().toLowerCase();if(!t){route();return;}const R=parseRef(q);const words=t.split(/\s+/).filter(w=>w.length>1);
+  const sc=s=>{let n=0,hit=0;const ti=s.ti.toLowerCase(),tx=deep&&TXT[s.id]?TXT[s.id].toLowerCase():"";if(ti.includes(t))n+=20;if(tx&&words.length>1&&tx.includes(t))n+=12;
+    words.forEach(w=>{const a=ti.includes(w),b=tx.includes(w);if(a)n+=5;if(b)n+=2;if(a||b)hit++;});if(words.length>1&&hit<words.length)n=ti.includes(t)?n:0;
+    if(R&&s.refs.some(r=>r.b===R.bk&&(!R.c||r.c===R.c)&&(!R.v||!r.v||r.v===R.v)))n+=30;return n;};
+  const L=S.map(s=>[s,sc(s)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);curList=L;setSeg("");
+  $("main").innerHTML=`<div class="coll" style="border:0;margin-top:10px;padding:0"><h2>“${esc(q.trim())}”</h2><p class="sub">${L.length} sermon${L.length===1?"":"s"} · ${deep?"searched titles, scriptures and every sermon's full text":"searched titles and scriptures"}</p>${L.length?`<div class="cards">${L.slice(0,150).map(s=>card(s)).join("")}</div>`:`<p class="empty">No sermon matches yet.</p>`}${deep?"":`<button class="b1 more" type="button" id="deep">Search inside every sermon</button>`}</div>`;
+  const d=$("deep");if(d)d.onclick=()=>{d.textContent="Opening the vault…";d.disabled=true;loadAllText().then(()=>{deep=true;renderSearch($("q").value);});};}
+const tFile=s=>"data/text-"+(s.y||UND)+".json",tL={};
+function loadText(s){const f=tFile(s);if(!tL[f])tL[f]=fetch(f).then(r=>r.json()).then(d=>Object.assign(TXT,d)).catch(()=>{delete tL[f];});return tL[f];}
+function loadAllText(){const seen={};return Promise.all(S.filter(s=>{const f=tFile(s);if(seen[f])return false;return seen[f]=true;}).map(loadText));}
+const SMALLW=new Set("a an and as at but by for from in into of on or the to with nor so yet vs".split(" "));
+const titleCase=t=>t.toLowerCase().split(/(\s+)/).map((w,i)=>/^\s+$/.test(w)?w:(i>0&&SMALLW.has(w.replace(/[^a-z]/g,""))?w:w.replace(/^([^a-z]*)([a-z])/,(m,p,c)=>p+c.toUpperCase()))).join("").replace(/\bi\b/g,"I").replace(/’S\b/g,"’s");
+const BOOKRE=new RegExp("\\b((?:[123]\\s)?(?:"+CANON.map(b=>b.replace(/^\d\s/,"").replace(/ /g,"\\s")).concat(["Psalm"]).join("|")+")\\.?\\s\\d+(?::\\d+(?:[–-]\\d+)?)?)","g");
+function inl(t){let h=esc(t);h=h.replace(BOOKRE,'<span class="sref">$1</span>');h=h.replace(/(“[^”]{3,160}”)/g,'<q>$1</q>');return h;}
+function fmtText(t){const raw=String(t||"").split(/\n\s*\n/),blocks=[];raw.forEach(b=>{const pv=blocks[blocks.length-1];if(pv&&/[A-Za-z,]$/.test(pv.trim())&&/[a-z]/.test(pv)&&pv.trim().length>40&&!/^[•\-–*]\s/.test(b.trim()))blocks[blocks.length-1]=pv.trim()+" "+b.trim();else blocks.push(b);});let h="",ul=[],first=true,secN=0;
+  const flush=()=>{if(ul.length){h+=`<ul class="bl">${ul.map(x=>{const m=x.match(/^(Vs?\.?\s?[\d–\-, ]+|Verse\s[\d–\-, ]+|Text)\s*[—:-]\s*(.+)$/i);return `<li>${m?`<span class="lab2">${esc(m[1].trim())}</span>${inl(m[2])}`:inl(x)}</li>`;}).join("")}</ul>`;ul=[];}};
+  const joinL=b=>{const out=[];b.trim().split("\n").forEach(l=>{l=l.trim();if(!l)return;const pv=out[out.length-1];
+      if(pv&&!/^[•\-–*]\s/.test(l)&&!/[.!?:;”"’)\]—…]$/.test(pv)&&!(pv===pv.toUpperCase()&&pv.length<80&&!/[a-z]/.test(pv)&&!/[“"]/.test(pv)))out[out.length-1]=pv+" "+l;else out.push(l);});return out;};
+  blocks.forEach(b=>{joinL(b).forEach(l=>{l=l.trim();if(!l)return;
+    if(/^[•\-–*]\s+/.test(l)){ul.push(l.replace(/^[•\-–*]\s+/,""));return;}flush();
+    const letters=l.replace(/[^A-Za-z]/g,"");
+    if(l.length<80&&letters.length>2&&l===l.toUpperCase()){
+      if(/^THE SUBJECT$/.test(l)){h+=`<div class="secmark">The subject</div>`;return;}
+      secN++;h+=`<h3 class="sh"><span class="kb" aria-hidden="true"></span>${esc(titleCase(l))}</h3>`;first=false;return;}
+    let m=l.match(/^(.*?using as (?:a |the )?subject[:,]?\s*)(.+)$/i);
+    if(m){let sj=m[2],rest="";if(sj.length>90){const k=sj.search(/[.!?](\s|$)/);if(k>0&&k<140){rest=sj.slice(k+1).trim();sj=sj.slice(0,k+1);}}
+      h+=`<p>${inl(m[1].replace(/[:,]\s*$/,""))}:</p><div class="subj">${esc(sj)}</div>${rest?`<p>${inl(rest)}</p>`:""}`;first=false;return;}
+    m=l.match(/^([A-Z][A-Z’'\s,.!?-]{12,}[.!?])\s+(.+)$/);
+    if(m&&m[1].replace(/[^A-Z]/g,"").length>8){h+=`<p><strong class="cl">${esc(m[1].charAt(0)+m[1].slice(1).toLowerCase())}</strong> ${inl(m[2])}</p>`;first=false;return;}
+    m=l.match(/^(Text|Vs?\.?\s?[\d–\-, ]+|Verse\s[\d–\-, ]+|Point\s\w+|Context|Title|Subject|Close|Closing|Conclusion|Introduction|Intro)\s*[—:-]\s*(.+)$/i);
+    if(m){h+=`<p class="lp"><span class="lab2">${esc(m[1].trim())}</span>${inl(m[2])}</p>`;first=false;return;}
+    if(l.length<=75&&/[!?]["”’]?$/.test(l)&&!first){h+=`<p class="procl">${inl(l)}</p>`;return;}
+    if(/^“[^”]+”[.!?]?$/.test(l)&&l.length<260){h+=`<blockquote class="pq">${esc(l)}</blockquote>`;first=false;return;}
+    h+=`<p${first&&l.length>140?' class="lead dc"':""}>${inl(l)}</p>`;first=false;});flush();});return h;}
+function openSermon(id,push){const s=BYID[id];if(!s)return;openId=id;if(!curList.includes(s))curList=S.slice();const i=curList.indexOf(s);$("r-p").disabled=i<=0;$("r-n").disabled=i>=curList.length-1;
+  $("rpos").textContent=curList.length>1?`${i+1} of ${curList.length}`:"";store.set("jbv-last",id);
+  const sv=SAVED.includes(id);
+  $("rbody").innerHTML=`<div class="eye" style="color:var(--rust)">FROM THE VAULT</div><h1>${esc(s.ti)}</h1><p class="rm">${esc(dateLab(s))} · ${s.src==="yt"?"From his YouTube preaching":"From his sermon notes"}</p>
+  <div class="acts"><button type="button" class="sv${sv?" on":""}" id="a-sv">${sv?"♥ Saved":"♡ Save"}</button><button type="button" id="a-sm" aria-label="Smaller text">A−</button><button type="button" id="a-lg" aria-label="Larger text">A+</button><button type="button" id="a-sh">Share</button></div>
+  ${s.refs.map(r=>`<div class="pass"><b>${esc(r.r)} · KJV</b>${r.k?`<p>${vnum(r.k)}</p>`:""}<button type="button" data-b="${slug(r.b)}">All sermons on ${esc(r.b)} ›</button></div>`).join("")}
+  <p class="rt" id="rtime"></p><div class="txt" id="rtxt"><p class="empty">Opening the sermon…</p></div>
+  <div id="after"></div>
+  <div class="desk"><h3>The Preacher's Desk</h3><p>Your study notes on this sermon. They're kept on this device.</p><textarea id="a-note" aria-label="Study notes" placeholder="Capture an insight, a reflection or a preaching idea…">${esc(NOTES[id]||"")}</textarea><small id="a-ns"></small></div>
+  <p class="note">${s.src==="yt"?"Transcribed from his preaching on YouTube.":"From his sermon notes, kept as he wrote them."}</p>`;
+  $("rd").classList.add("on");document.body.style.overflow="hidden";$("rd").scrollTop=0;$("prog").style.width="0";
+  {const nx=curList[i+1],r0=s.refs[0];const rel=r0?S.filter(x=>x!==s&&x.refs.some(r=>r.b===r0.b&&r.c===r0.c)).slice(0,4):[];
+   $("after").innerHTML=(nx?`<div class="upnext"><span class="eye">UP NEXT</span><button type="button" data-s="${esc(nx.id)}"><b>${esc(nx.ti)}</b><span>${esc((nx.refs[0]||{}).r||"")} · ${esc(dateLab(nx))}</span><i aria-hidden="true">→</i></button></div>`:"")+(rel.length?`<div class="rel"><span class="eye" style="color:var(--rust)">ALSO PREACHED FROM ${esc((r0.b+" "+r0.c).toUpperCase())}</span><div class="cards">${rel.map(x=>card(x,x.refs.find(r=>r.b===r0.b&&r.c===r0.c))).join("")}</div></div>`:"");}
+  $("a-sv").onclick=()=>{const on=SAVED.includes(id);SAVED=on?SAVED.filter(x=>x!==id):[id,...SAVED];store.set("jbv-saved",SAVED);const b=$("a-sv");b.classList.toggle("on",!on);b.textContent=on?"♡ Save":"♥ Saved";toast(on?"Removed from Saved":"Saved to your vault");};
+  $("a-sm").onclick=()=>setFS(FS-1);$("a-lg").onclick=()=>setFS(FS+1);
+  $("a-sh").onclick=()=>{const txt=`${s.ti} — ${s.refs.map(r=>r.r).join(", ")} · Jamal H. Bryant, The Sermon Vault`;Promise.resolve().then(()=>navigator.clipboard.writeText(txt+"\n"+location.href)).then(()=>toast("Copied to share"),()=>toast("Couldn't copy"));};
+  let nt;$("a-note").oninput=e=>{clearTimeout(nt);nt=setTimeout(()=>{const v=e.target.value.trim();if(v)NOTES[id]=e.target.value;else delete NOTES[id];store.set("jbv-notes",NOTES);$("a-ns").textContent="Saved ✓";setTimeout(()=>{const n=$("a-ns");if(n)n.textContent="";},1500);},500);};
+  loadText(s).then(()=>{if(openId!==id)return;$("rtxt").innerHTML=fmtText(TXT[id])||`<p class="empty">The full text isn't available for this one.</p>`;const w=String(TXT[id]||"").split(/\s+/).length;if(w>30)$("rtime").textContent=`${Math.max(1,Math.round(w/200))} min read · ${w.toLocaleString()} words`;});
+  if(push!==false){if(!location.hash.startsWith("#s-"))backHash=location.hash;history.pushState(null,"","#s-"+id);}}
+function hideReader(){$("rd").classList.remove("on");document.body.style.overflow="";openId=null;}
+function closeSermon(){hideReader();resume();if(location.hash.startsWith("#s-"))history.pushState(null,"",backHash||"#home");if(location.hash==="#saved")renderSaved();}
+let FS=store.get("jbv-fs",19);
+function setFS(v){FS=Math.max(15,Math.min(26,v));$("rd").style.setProperty("--fs",FS+"px");store.set("jbv-fs",FS);}
+setFS(FS);
+let NAV=[],LASTH=location.hash||"#home",LASTY=0,BACKING=false;
+window.addEventListener("scroll",()=>{LASTY=window.scrollY;},{passive:true});
+function noteNav(){const h=location.hash||"#home";if(h===LASTH)return;if(!BACKING&&!LASTH.startsWith("#s-")){NAV.push({h:LASTH,y:LASTY});if(NAV.length>40)NAV.shift();}BACKING=false;LASTH=h;showBack();}
+function showBack(){const b=$("backbtn");const can=NAV.length>0;b.classList.toggle("on",can);if(can){const p=NAV[NAV.length-1].h.slice(1);b.querySelector("span").textContent=backLabel(p);}}
+function backLabel(p){if(!p||p==="home")return "Home";if(p.startsWith("year-"))return p.slice(5)===UND?"Undated":p.slice(5);if(p.startsWith("book-")){const b=CANON.find(x=>slug(x)===p.slice(5));return b||"Book";}if(p==="bible")return "Bible books";if(p==="saved")return "Saved";return "previous page";}
+function goBack(){if(openId){closeSermon();return;}const prev=NAV.pop();if(!prev){showBack();return;}BACKING=true;$("q").value="";const y=prev.y;if(location.hash===prev.h){BACKING=false;route();}else location.hash=prev.h;setTimeout(()=>window.scrollTo({top:y,behavior:"auto"}),60);showBack();}
+function route(){noteNav();const h=location.hash.slice(1);
+  if(h.startsWith("s-")){if(!$("main").innerHTML)renderYear();openSermon(h.slice(2),false);return;}
+  if(openId)hideReader();
+  if(h.startsWith("year-"))renderYear(h.slice(5));else if(h.startsWith("book-"))renderBook(h.slice(5));else if(h==="bible")renderBible();else if(h==="saved")renderSaved();else{renderYear();if(h==="home"||!h)setSeg("home");}}
+const toExplore=()=>$("explore").scrollIntoView({behavior:"smooth",block:"start"});
+function go(hash,scroll){$("q").value="";if(location.hash==="#"+hash)route();else location.hash=hash;if(scroll)setTimeout(toExplore,30);}
+document.addEventListener("click",e=>{
+  const al=e.target.closest("[data-all]");if(al){const open=al.textContent==="Open all";document.querySelectorAll("#main details.dd").forEach(d=>d.open=open);al.textContent=open?"Close all":"Open all";return;}
+  const bk=e.target.closest("#backbtn");if(bk){goBack();return;}
+  const n=e.target.closest("[data-nav]");if(n){const v=n.dataset.nav;if(openId)hideReader();if(v==="home"){go("home");window.scrollTo({top:0,behavior:"smooth"});}else go(v==="year"?"year-"+(CURY||"2005"):v,true);return;}
+  const t=e.target.closest("[data-s],[data-y],[data-b],[data-go],[data-test],[data-ch]");if(!t)return;
+  if(t.dataset.s){openSermon(t.dataset.s);return;}
+  if(t.dataset.ch){const el=$("c-"+t.dataset.ch);if(el){el.open=true;el.scrollIntoView({behavior:"smooth",block:"start"});}return;}
+  if(t.dataset.test!==undefined){TEST=+t.dataset.test;go("bible");return;}
+  if(t.dataset.y){go("year-"+t.dataset.y);setTimeout(()=>{const c=document.querySelector(".coll");if(c&&c.getBoundingClientRect().top>innerHeight*.6)c.scrollIntoView({behavior:"smooth",block:"start"});},40);return;}
+  if(t.dataset.b){if(openId)hideReader();go("book-"+t.dataset.b,true);return;}
+  if(t.dataset.go){go(t.dataset.go==="year"?"year-"+(CURY||"2005"):t.dataset.go,true);}});
+$("r-x").onclick=closeSermon;
+$("r-p").onclick=()=>{const i=curList.indexOf(BYID[openId]);if(i>0)openSermon(curList[i-1].id);};
+$("r-n").onclick=()=>{const i=curList.indexOf(BYID[openId]);if(i<curList.length-1)openSermon(curList[i+1].id);};
+document.addEventListener("keydown",e=>{if(!openId||e.target.tagName==="TEXTAREA")return;if(e.key==="Escape")closeSermon();if(e.key==="ArrowRight")$("r-n").click();if(e.key==="ArrowLeft")$("r-p").click();});
+$("rd").addEventListener("scroll",()=>{const d=$("rd"),mx=d.scrollHeight-d.clientHeight;$("prog").style.width=(mx>0?d.scrollTop/mx*100:0)+"%";},{passive:true});
+let tm;$("q").addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(()=>renderSearch($("q").value),250);});
+window.addEventListener("hashchange",route);
+load().then(()=>{drawVault();heroYears();drawStats();today(0);resume();route();const h=location.hash.slice(1);if(h&&h!=="home"&&!h.startsWith("s-"))setTimeout(toExplore,60);}).catch(()=>{$("main").innerHTML=`<p class="empty">The sermons couldn't load. Please reopen this page.</p>`;});
+}
+</script>
+</body>
+</html>
