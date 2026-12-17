@@ -445,5 +445,6 @@ window.addEventListener("hashchange",route);
 load().then(()=>{drawVault();heroYears();drawStats();today(0);resume();route();const h=location.hash.slice(1);if(h&&h!=="home"&&!h.startsWith("s-"))setTimeout(toExplore,60);}).catch(()=>{$("main").innerHTML=`<p class="empty">The sermons couldn't load. Please reopen this page.</p>`;});
 }
 </script>
+<script data-goatcounter="https://sermonvault.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
